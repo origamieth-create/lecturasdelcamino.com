@@ -168,13 +168,29 @@
 
     <!-- Oferta / Botão CTA -->
     <div class="oferta visivel" id="oferta">
-      <style>.hotmart-align-center{display:flex;justify-content:center;align-items:center;width:100%;margin:0 auto}.hotmart-wrapper{position:relative;display:inline-block;width:100%;max-width:480px;margin:0 auto}.hotmart-wrapper::after{content:"";position:absolute;top:0;left:0;width:100%;height:125px;background-color:#0b0a09;z-index:10;pointer-events:none}.video,.video-container{position:relative;z-index:20}.hotmart-align-center{margin-top:-140px}</style><div class="hotmart-align-center"><div class="hotmart-wrapper"><!-- HOTMART - Sales Funnel Widget -->
-      <div id="hotmart-sales-funnel"></div>
-      <script src="https://checkout.hotmart.com/lib/hotmart-checkout-elements.js"></script>
-      <script>
-        checkoutElements.init('salesFunnel').mount('#hotmart-sales-funnel')
-      </script>
-      <!-- HOTMART - Sales Funnel Widget --></div></div>
+      <!-- CAKTO - Upsell One Click -->
+      <div style="display:flex;justify-content:center;width:100%;max-width:480px;margin:0 auto;">
+        <cakto-upsell-buttons>
+          <cakto-upsell-accept
+            bg-color="#15b500ff"
+            text-color="#ffffff"
+            upsell-accept-url="https://lecturasdelcamino.com/page02.2"
+            offer-id="3b5987u"
+            app-base-url="https://app.cakto.com.br"
+            offer-type="upsell"
+            upsell-reject-url="members_area"
+          >
+            Sí, quiero recibir esta bendición
+          </cakto-upsell-accept>
+          <cakto-upsell-reject
+            upsell-reject-url="members_area"
+          >
+            No, gracias
+          </cakto-upsell-reject>
+        </cakto-upsell-buttons>
+      </div>
+      <script type="text/javascript" src="https://caktoscripts.nyc3.cdn.digitaloceanspaces.com/upsell.js"></script>
+      <!-- CAKTO - Upsell One Click -->
     </div>
 
   </div>
