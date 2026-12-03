@@ -273,11 +273,10 @@ html, body {
     if (ctaBox.classList.contains('visivel')) return;
     montarLink();
     ctaBox.classList.add('visivel');
-    try { localStorage.setItem('ljm_cta', '1'); } catch(e) {}
   }
 
-  // Se a pessoa já chegou nos 04:25 antes (e recarregou a página), o botão já aparece
-  try { if (localStorage.getItem('ljm_cta') === '1') mostrarBotao(); } catch(e) {}
+  // Limpa marcação antiga (versão anterior mostrava o botão direto ao recarregar)
+  try { localStorage.removeItem('ljm_cta'); } catch(e) {}
 
   // Tenta iniciar sem som (autoplay)
   var p = video.play();
