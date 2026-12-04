@@ -260,7 +260,9 @@ html, body {
   // Passa os parâmetros da URL da página (UTMs etc.) para o link do botão
   function montarLink(){
     try {
-      var destino = new URL(CHECKOUT);
+      // Parte do link atual para não apagar o sck/xcod que a UTMify já colocou
+      var atual = cta.getAttribute('href') || '';
+      var destino = new URL(atual.indexOf('hotmart.com') > -1 ? atual : CHECKOUT);
       new URLSearchParams(window.location.search).forEach(function(valor, chave){
         if (!destino.searchParams.has(chave)) destino.searchParams.set(chave, valor);
       });
