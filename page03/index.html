@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lecturas del Camino</title>
+<meta name="robots" content="noindex, nofollow">
+
+<!-- Acelera a carga do vídeo -->
+<link rel="preload" href="poster.jpg" as="image">
+
+<!-- 1) UTMs da UTMify (leva as UTMs do anúncio até o checkout da Cakto) -->
+<script src="https://cdn.utmify.com.br/scripts/utms/latest.js" data-utmify-prevent-xcod-sck data-utmify-prevent-subids async defer></script>
+
+<!-- 2) Pixel Meta ESP_PROSPERIDADE -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','1140988385117544');
+fbq('track','PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1140988385117544&ev=PageView&noscript=1"/></noscript>
+
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body {
+  background-color: #0b0a09;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  color: #ffffff;
+}
+
+.wrapper {
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 14px 0 32px;
+}
+
+.header {
+  text-align: center;
+  padding: 0 16px 12px;
+}
+
+.urgencia {
+  display: inline-block;
+  background: #b71c1c;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  padding: 5px 12px;
+  border-radius: 4px;
+  margin-bottom: 10px;
+}
+
+.header h1 {
+  color: #f2d36b;
+  font-size: 21px;
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.header p {
+  color: #bdbdbd;
+  font-size: 14px;
+  line-height: 1.4;
+  margin-top: 6px;
+}
+
+/* ---------- Player ---------- */
+.player {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  background: #000;
+  border-radius: 14px;
+  overflow: hidden;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.player video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Caixa vermelha "Tu video ya ha comenzado" */
+.som {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 82%;
+  max-width: 340px;
+  background: rgba(200, 30, 30, 0.82);
+  border-radius: 10px;
+  padding: 18px 14px 20px;
+  text-align: center;
+  color: #fff;
+  font-weight: 700;
+  box-shadow: 0 6px 24px rgba(0,0,0,.35);
+  animation: somPulso 2s ease-in-out infinite;
+}
+.som .t1 { font-size: 18px; line-height: 1.25; }
+.som .t2 { font-size: 18px; line-height: 1.25; }
+.som svg { width: 74px; height: 74px; margin: 12px auto; display: block; }
+
+@keyframes somPulso {
+  0%, 100% { transform: translate(-50%, -50%) scale(1); }
+  50%      { transform: translate(-50%, -50%) scale(1.03); }
+}
+
+/* Ícone de pausa/play quando o vídeo está pausado */
+.pausa {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  background: rgba(0,0,0,.55);
+  display: none;
+  align-items: center;
+  justify-content: center;
+}
+.pausa svg { width: 38px; height: 38px; margin-left: 6px; }
+.player.pausado .pausa { display: flex; }
+
+/* Barra de progresso */
+.barra {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 5px;
+  background: rgba(255,255,255,.18);
+  display: none;
+}
+.barra span {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: #f2d36b;
+}
+.player.com-som .barra { display: block; }
+
+/* ---------- Botão de compra ---------- */
+.cta-box {
+  display: none;
+  padding: 18px 16px 0;
+  text-align: center;
+}
+.cta-box.visivel { display: block; }
+
+.cta {
+  display: inline-block;
+  width: 100%;
+  max-width: 420px;
+  background: #6cc04a;
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.3;
+  padding: 16px 18px;
+  border-radius: 999px;
+  border: 3px solid #3b6fd8;
+  box-shadow: 0 0 0 3px rgba(59,111,216,.25), 0 6px 18px rgba(0,0,0,.35);
+  animation: ctaPulso 2.4s ease-in-out infinite;
+}
+
+@keyframes ctaPulso {
+  0%, 100% { transform: scale(1); }
+  50%      { transform: scale(1.05); }
+}
+
+.aviso {
+  text-align: center;
+  color: #9a9a9a;
+  font-size: 13px;
+  line-height: 1.4;
+  padding: 12px 16px 0;
+}
+
+.aviso .ponto {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #e53935;
+  margin-right: 6px;
+  vertical-align: middle;
+  animation: pulso 1.4s infinite;
+}
+
+@keyframes pulso {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.25; }
+}
+</style>
+</head>
+<body>
+<div class="wrapper">
+
+  <div class="header">
+    <div class="urgencia">El último llamado</div>
+    <h1>Un mensaje del Arcángel Miguel para ti</h1>
+    <p>Mira el video completo antes de continuar.</p>
+  </div>
+
+  <div class="player" id="player">
+    <video id="vsl" src="video.mp4" poster="poster.jpg" playsinline webkit-playsinline muted autoplay loop preload="auto"></video>
+
+    <div class="som" id="som">
+      <div class="t1">Tu video ya ha comenzado</div>
+      <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+        <path d="M14 25h9l12-10v34L23 39h-9z" fill="#fff"/>
+        <path d="M42 24c3 2.5 4.5 5 4.5 8s-1.5 5.5-4.5 8M47 18c5 4 7.5 8.6 7.5 14S52 42 47 46" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/>
+        <path d="M10 12l44 40" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+      </svg>
+      <div class="t2">Haz clic para escuchar</div>
+    </div>
+
+    <div class="pausa" aria-hidden="true">
+      <svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z" fill="#fff"/></svg>
+    </div>
+
+    <div class="barra"><span id="progresso"></span></div>
+  </div>
+
+  <div class="cta-box" id="ctaBox">
+    <a class="cta" id="cta" href="https://pay.cakto.com.br/8zk2mv6">Sí, quiero mis bendiciones de los ángeles ahora</a>
+  </div>
+
+  <div class="aviso" id="aviso"><span class="ponto"></span>Activa el sonido y mira hasta el final.</div>
+
+</div>
+
+<script>
+(function(){
+  var CHECKOUT   = 'https://pay.cakto.com.br/8zk2mv6';
+  var MOSTRAR_EM = 265; // 04:25 em segundos
+
+  var player = document.getElementById('player');
+  var video  = document.getElementById('vsl');
+  var som    = document.getElementById('som');
+  var barra  = document.getElementById('progresso');
+  var ctaBox = document.getElementById('ctaBox');
+  var cta    = document.getElementById('cta');
+  var comSom = false;
+
+  // Passa os parâmetros da URL da página (UTMs etc.) para o link do botão
+  function montarLink(){
+    try {
+      var destino = new URL(CHECKOUT);
+      new URLSearchParams(window.location.search).forEach(function(valor, chave){
+        if (!destino.searchParams.has(chave)) destino.searchParams.set(chave, valor);
+      });
+      cta.href = destino.toString();
+    } catch(e) {}
+  }
+  montarLink();
+
+  function mostrarBotao(){
+    if (ctaBox.classList.contains('visivel')) return;
+    montarLink();
+    ctaBox.classList.add('visivel');
+  }
+
+  // Limpa marcação antiga (versão anterior mostrava o botão direto ao recarregar)
+  try { localStorage.removeItem('ljm_cta'); } catch(e) {}
+
+  // Tenta iniciar sem som (autoplay)
+  var p = video.play();
+  if (p && p.catch) p.catch(function(){});
+
+  player.addEventListener('click', function(){
+    if (!comSom) {
+      // Primeiro clique: recomeça do início, com som
+      comSom = true;
+      som.style.display = 'none';
+      player.classList.add('com-som');
+      video.loop = false;
+      video.muted = false;
+      video.currentTime = 0;
+      var q = video.play();
+      if (q && q.catch) q.catch(function(){});
+      return;
+    }
+    // Cliques seguintes: pausa / continua
+    if (video.paused) {
+      video.play();
+      player.classList.remove('pausado');
+    } else {
+      video.pause();
+      player.classList.add('pausado');
+    }
+  });
+
+  video.addEventListener('timeupdate', function(){
+    if (!comSom) return;
+    if (video.duration) barra.style.width = (video.currentTime / video.duration * 100) + '%';
+    if (video.currentTime >= MOSTRAR_EM) mostrarBotao();
+  });
+
+  video.addEventListener('ended', function(){
+    if (comSom) { mostrarBotao(); player.classList.add('pausado'); }
+  });
+})();
+</script>
+
+<!-- 3) InitiateCheckout no clique (dispara em links da Cakto ou da Hotmart) -->
+<script>
+document.addEventListener('click',function(e){
+  var a=e.target.closest&&e.target.closest('a[href*="pay.cakto.com.br"],a[href*="pay.hotmart.com"],a[href*="go.hotmart.com"]');
+  if(a&&window.fbq){try{fbq('track','InitiateCheckout')}catch(x){}}
+},true);
+</script>
+</body>
+</html>
