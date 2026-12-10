@@ -209,7 +209,9 @@
 
         <!-- Código do Vturb fornecido -->
         <div class="video-container">
-            <div data-vsl="page03-3" data-src="https://video.lecturasdelcamino.com/page03.3/video.mp4" data-formato="9:16" data-tempo="0" style="max-width:400px;margin:0 auto"></div>
+            <!-- Upsell: o botão de compra é o widget da Hotmart; o player nunca mostra botão próprio -->
+      <style>.vslp-ctabox{display:none!important}</style>
+      <div data-vsl="page03-3" data-src="https://video.lecturasdelcamino.com/page03.3/video.mp4" data-formato="9:16" data-tempo="0" style="max-width:400px;margin:0 auto"></div>
       <script src="https://player.lecturasdelcamino.com/p.js" async></script>
       <script>
   // Segurança: se o player do painel não carregar em 5 s, mostra o vídeo simples
