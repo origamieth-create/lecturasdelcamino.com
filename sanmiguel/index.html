@@ -202,7 +202,7 @@ body{margin:0;background:radial-gradient(ellipse at 50% 0%,#3a2614 0%,var(--bg) 
 
 <script>
 {
-const CHECKOUT='https://pay.cakto.com.br/8zk2mv6_1405232';
+const CHECKOUT=''; // link do checkout (vazio = botão sem link)
 // momentos da parte 2, em segundos
 const OV=[['ov7',25.9,31.5],['ovPreco',34.8,43.4],['ovAltar',57.3,70.8],['ovGar',98.7,112.4]];
 const T_DEP=[71.3,96.6], T_CTA=112.5;
@@ -210,9 +210,9 @@ const $=id=>document.getElementById(id);
 const v=$('v'),bg=$('bg');
 let nome='',etapa='capa',ac=null,musica=null,avisou=false;
 
-const q=new URLSearchParams(location.search),u=new URL(CHECKOUT);
+if(CHECKOUT){const q=new URLSearchParams(location.search),u=new URL(CHECKOUT);
 q.forEach((val,k)=>{if(/^(utm_|src|sck|fbclid)/.test(k))u.searchParams.set(k,val)});
-document.querySelectorAll('[data-cta]').forEach(a=>a.href=u.toString());
+document.querySelectorAll('[data-cta]').forEach(a=>a.href=u.toString());}
 
 const ramos={
   fin:['Trabajo y finanzas','{n}, pon en manos de San Miguel tus deudas, tu trabajo y tus preocupaciones con el dinero. Durante 7 días vas a rezar con fe y entregarle esa carga.'],
