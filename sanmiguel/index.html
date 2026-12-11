@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VSL dinámica San Miguel</title>
+<meta name="claude:search" content="Demonstração de um vídeo de vendas interativo em espanhol: a pessoa digita o nome, assiste a um apresentador no altar, escolhe uma área em que precisa de oração e segue para a oferta com botão de checkout. Player vertical 9:16 em tons escuros e dourados, como uma VSL dinâmica ou vídeo interativo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: devocional, íntimo, solene
+   IDEA: uma capela à luz de velas; o vídeo é a janela do altar
+   PICTURE: o player vertical 9:16, centro absoluto da tela
+   COLOUR and TYPE: marrom-noite, dourado de vela; Cormorant + Montserrat leve
+   LAYOUT: coluna única, player no topo, botão de compra logo abaixo */
+:root{color-scheme:dark;--bg:#140e09;--ink:#f3e9d8;--gold:#d9b25f;--soft:#b9a888}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:radial-gradient(ellipse at 50% 0%,#3a2614 0%,var(--bg) 60%);color:var(--ink);font:16px/1.55 Montserrat,system-ui,sans-serif;font-weight:300;min-height:100vh}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.wrap{max-width:460px;margin:0 auto;padding:18px 14px 40px}
+.top{text-align:center;margin:4px 0 14px}
+.top h1{font:600 clamp(24px,6vw,32px)/1.1 "Cormorant Garamond",serif;margin:0;text-wrap:balance}
+.top p{margin:6px 0 0;color:var(--soft);font-size:14px}
+.player{position:relative;aspect-ratio:9/16;width:100%;max-height:78vh;margin:0 auto;border-radius:18px;overflow:hidden;background:#000;box-shadow:0 0 0 1px #d9b25f33,0 20px 60px #000c}
+.player video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.layer{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:28px 22px;gap:16px}
+.layer.on{display:flex}
+#capa{background:linear-gradient(#0008,#000c) ,url(capa.jpg) center/cover}
+#capa h2,#preg h2,#ramo h2{font:600 clamp(26px,7vw,34px)/1.1 "Cormorant Garamond",serif;margin:0;text-wrap:balance}
+#capa p{margin:0;color:#e9dcc4;font-size:15px}
+input{font:16px Montserrat,sans-serif;width:100%;max-width:280px;padding:13px 16px;border-radius:999px;border:1px solid #d9b25f88;background:#0009;color:#fff;text-align:center}
+input:focus{outline:2px solid var(--gold)}
+.play{width:84px;height:84px;border-radius:50%;border:0;background:var(--gold);cursor:pointer;display:grid;place-items:center;animation:pulse 1.8s infinite}
+.play svg{width:34px;margin-left:6px;fill:#140e09}
+@keyframes pulse{0%{box-shadow:0 0 0 0 #d9b25f99}70%{box-shadow:0 0 0 22px #d9b25f00}100%{box-shadow:0 0 0 0 #d9b25f00}}
+#nomeTag{position:absolute;top:22px;left:50%;transform:translateX(-50%);background:#000a;border:1px solid #d9b25f77;padding:8px 16px;border-radius:999px;font-size:14px;white-space:nowrap;opacity:0;transition:opacity .6s;pointer-events:none}
+#nomeTag.on{opacity:1}
+#preg{background:#000a}
+.opc{display:grid;gap:10px;width:100%;max-width:290px}
+.opc button{font:600 15px Montserrat,sans-serif;padding:15px;border-radius:14px;border:1px solid var(--gold);background:#140e09d9;color:var(--ink);cursor:pointer;min-height:48px}
+.opc button:hover,.opc button:focus-visible{background:var(--gold);color:#140e09}
+#ramo{background:#000b}
+#ramo p{margin:0;font-size:16px;line-height:1.6;color:#efe3cc}
+.barra{width:70%;height:3px;background:#ffffff22;border-radius:3px;overflow:hidden}
+.barra i{display:block;height:100%;width:0;background:var(--gold)}
+#depo{position:absolute;left:12px;right:12px;top:18px;background:#000c;border-radius:12px;padding:8px 12px;font-size:12px;text-align:center;color:#e9dcc4;opacity:0;transition:opacity .5s;pointer-events:none}
+#depo.on{opacity:1}
+#garantia{position:absolute;left:12px;right:12px;top:18px;background:#140e09e6;border:1px solid var(--gold);border-radius:14px;padding:10px 14px;font-size:13px;text-align:center;opacity:0;transition:opacity .5s;pointer-events:none}
+#garantia.on{opacity:1}
+#ctaIn{position:absolute;left:50%;bottom:15%;transform:translateX(-50%);display:none}
+.cta{display:inline-block;font:600 16px Montserrat,sans-serif;text-decoration:none;color:#fff;background:linear-gradient(#2fd36b,#139a46);padding:16px 26px;border-radius:999px;box-shadow:0 8px 24px #000a;white-space:nowrap;animation:pulseG 1.8s infinite;text-shadow:0 1px 2px #0005}
+@keyframes pulseG{0%{box-shadow:0 0 0 0 #2fd36b99}70%{box-shadow:0 0 0 22px #2fd36b00}100%{box-shadow:0 0 0 0 #2fd36b00}}
+#fim{background:#000b}
+.ghost{font:400 14px Montserrat,sans-serif;background:none;border:0;color:var(--soft);text-decoration:underline;cursor:pointer;padding:10px}
+.below{text-align:center;margin-top:18px;display:none}
+.below.on{display:block}
+.below small{display:block;margin-top:10px;color:var(--soft);font-size:13px}
+.nota{margin-top:26px;font-size:13px;color:#8f8068;text-align:center}
+</style>
+<div class="wrap">
+  <div class="top">
+    <h1>Un mensaje de San Miguel Arcángel</h1>
+    <p>Mira el video hasta el final</p>
+  </div>
+
+  <div class="player" id="player">
+    <video id="v" playsinline preload="auto" poster="capa.jpg"></video>
+    <video id="bg" src="fundo.mp4" playsinline muted loop preload="auto" style="display:none"></video>
+
+    <div id="nomeTag"></div>
+    <div id="depo">Testimonios de compradores. Los resultados varían de persona a persona.</div>
+    <div id="garantia">Garantía de 30 días: si no quedas satisfecho, te devolvemos tus 15 dólares.</div>
+    <div id="ctaIn"><a class="cta" target="_blank" rel="noopener" data-cta>Garantizar mi lugar · US$15</a></div>
+
+    <form class="layer on" id="capa">
+      <h2>Este mensaje es para ti</h2>
+      <p>Escribe tu nombre para comenzar</p>
+      <input id="nome" maxlength="24" placeholder="Tu nombre" autocomplete="given-name">
+      <button class="play" type="submit" aria-label="Reproducir"><svg viewBox="0 0 24 24"><path d="M5 3l16 9-16 9z"/></svg></button>
+    </form>
+
+    <div class="layer" id="preg">
+      <h2 id="pregT"></h2>
+      <div class="opc">
+        <button data-r="fin">Trabajo y finanzas</button>
+        <button data-r="fam">Familia</button>
+        <button data-r="paz">Paz interior</button>
+      </div>
+    </div>
+
+    <div class="layer" id="ramo">
+      <h2 id="ramoT"></h2>
+      <p id="ramoP"></p>
+      <div class="barra"><i id="ramoB"></i></div>
+    </div>
+
+    <div class="layer" id="fim">
+      <h2 style="font:600 30px/1.1 'Cormorant Garamond',serif;margin:0">Tu lugar en el altar te espera</h2>
+      <a class="cta" target="_blank" rel="noopener" data-cta>Garantizar mi lugar · US$15</a>
+      <button class="ghost" id="rever">Ver el video de nuevo</button>
+    </div>
+  </div>
+
+  <div class="below" id="below">
+    <a class="cta" target="_blank" rel="noopener" data-cta>Garantizar mi lugar · US$15</a>
+    <small>Pago único · Garantía de 30 días</small>
+  </div>
+
+  <p class="nota">Este contenido es de carácter espiritual y devocional. No sustituye orientación médica, legal ni financiera, y no garantiza resultados.</p>
+</div>
+
+<script>
+{
+const CHECKOUT='https://pay.cakto.com.br/8zk2mv6_1405232';
+const T_GAR=[98.7,112.4], T_CTA=112.5, T_DEP=[71.3,98.6];
+const $=id=>document.getElementById(id);
+const v=$('v'),bg=$('bg');
+let nome='',etapa='capa',ac=null,musica=null;
+
+// leva as UTMs da página para o checkout
+const q=new URLSearchParams(location.search),u=new URL(CHECKOUT);
+q.forEach((val,k)=>{if(/^(utm_|src|sck|fbclid)/.test(k))u.searchParams.set(k,val)});
+document.querySelectorAll('[data-cta]').forEach(a=>a.href=u.toString());
+
+const ramos={
+  fin:['Trabajo y finanzas','{n}, pon en manos de San Miguel tus deudas, tu trabajo y tus preocupaciones con el dinero. Durante 7 días vas a rezar con fe y entregarle esa carga que llevas sola o solo.'],
+  fam:['Familia','{n}, pon en manos de San Miguel a tu familia: tu hogar, las peleas, las distancias y las personas que amas. Durante 7 días vas a rezar por cada una de ellas.'],
+  paz:['Paz interior','{n}, pon en manos de San Miguel el miedo, la angustia y el cansancio del alma. Durante 7 días vas a rezar para recibir su protección y su paz.']
+};
+
+function mostra(id){document.querySelectorAll('.layer').forEach(l=>l.classList.toggle('on',l.id===id))}
+
+function iniciaMusica(){
+  try{
+    ac=ac||new (window.AudioContext||window.webkitAudioContext)();
+    if(ac.state==='suspended')ac.resume();
+    const g=ac.createGain();g.gain.value=0;g.connect(ac.destination);
+    const notas=[[220,277.2,329.6],[196,246.9,293.7],[174.6,220,261.6],[196,246.9,329.6]];
+    const osc=[0,1,2].map(()=>{const o=ac.createOscillator();o.type='sine';const og=ac.createGain();og.gain.value=.25;o.connect(og).connect(g);o.start();return o});
+    let i=0;const passo=()=>{notas[i%4].forEach((f,k)=>osc[k].frequency.setTargetAtTime(f,ac.currentTime,.8));i++};
+    passo();const tm=setInterval(passo,4000);
+    g.gain.setTargetAtTime(.12,ac.currentTime,1);
+    musica={g,osc,tm};
+  }catch(e){}
+}
+function paraMusica(){
+  if(!musica)return;const m=musica;musica=null;
+  try{m.g.gain.setTargetAtTime(0,ac.currentTime,.4);clearInterval(m.tm);setTimeout(()=>m.osc.forEach(o=>o.stop()),1500)}catch(e){}
+}
+
+function toca(src){v.src=src;v.style.display='block';bg.style.display='none';bg.pause();v.play().catch(()=>{})}
+
+$('capa').addEventListener('submit',e=>{
+  e.preventDefault();
+  nome=($('nome').value.trim().replace(/[<>]/g,'')||'').replace(/^./,c=>c.toUpperCase());
+  try{ac=new (window.AudioContext||window.webkitAudioContext)()}catch(err){}
+  mostra('');etapa='p1';toca('parte1.mp4');
+  if(nome){const t=$('nomeTag');t.textContent=nome+', este mensaje es para ti';t.classList.add('on');setTimeout(()=>t.classList.remove('on'),4500)}
+});
+
+v.addEventListener('ended',()=>{
+  if(etapa==='p1'){
+    etapa='preg';v.style.display='none';bg.style.display='block';bg.play().catch(()=>{});
+    $('pregT').textContent=(nome?nome+', ¿en':'¿En')+' qué área necesitas hoy la intercesión de San Miguel?';
+    mostra('preg');iniciaMusica();
+  }else if(etapa==='p2'){
+    etapa='fim';mostra('fim');
+  }
+});
+
+document.querySelectorAll('#preg [data-r]').forEach(b=>b.addEventListener('click',()=>{
+  const [tit,txt]=ramos[b.dataset.r];
+  $('ramoT').textContent=tit;
+  $('ramoP').textContent=nome?txt.replace('{n}',nome):txt.replace('{n}, p','P');
+  mostra('ramo');etapa='ramo';
+  const barra=$('ramoB');barra.style.transition='none';barra.style.width='0';
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{barra.style.transition='width 9s linear';barra.style.width='100%'}));
+  // o clique do botão já libera o som do próximo vídeo
+  v.src='parte2.mp4';v.load();
+  setTimeout(()=>{paraMusica();mostra('');etapa='p2';v.style.display='block';bg.style.display='none';bg.pause();v.play().catch(()=>{})},9000);
+}));
+
+v.addEventListener('timeupdate',()=>{
+  if(etapa!=='p2')return;const t=v.currentTime;
+  $('garantia').classList.toggle('on',t>=T_GAR[0]&&t<T_GAR[1]);
+  $('depo').classList.toggle('on',t>=T_DEP[0]&&t<T_DEP[1]);
+  const cta=t>=T_CTA;
+  $('ctaIn').style.display=cta?'block':'none';
+  $('below').classList.toggle('on',cta);
+});
+
+$('rever').addEventListener('click',()=>{
+  $('below').classList.remove('on');$('ctaIn').style.display='none';
+  etapa='p1';mostra('');toca('parte1.mp4');
+});
+}
+</script>
+</body>
+</html>
