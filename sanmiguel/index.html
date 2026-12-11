@@ -167,6 +167,7 @@ v.addEventListener('ended',()=>{
     etapa='preg';v.style.display='none';bg.style.display='block';bg.play().catch(()=>{});
     $('pregT').textContent=(nome?nome+', ¿en':'¿En')+' qué área necesitas hoy la intercesión de San Miguel?';
     mostra('preg');iniciaMusica();
+    v.src='parte2.mp4';v.preload='auto';v.load();
   }else if(etapa==='p2'){
     etapa='fim';mostra('fim');
   }
@@ -178,10 +179,9 @@ document.querySelectorAll('#preg [data-r]').forEach(b=>b.addEventListener('click
   $('ramoP').textContent=nome?txt.replace('{n}',nome):txt.replace('{n}, p','P');
   mostra('ramo');etapa='ramo';
   const barra=$('ramoB');barra.style.transition='none';barra.style.width='0';
-  requestAnimationFrame(()=>requestAnimationFrame(()=>{barra.style.transition='width 9s linear';barra.style.width='100%'}));
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{barra.style.transition='width 4s linear';barra.style.width='100%'}));
   // o clique do botão já libera o som do próximo vídeo
-  v.src='parte2.mp4';v.load();
-  setTimeout(()=>{paraMusica();mostra('');etapa='p2';v.style.display='block';bg.style.display='none';bg.pause();v.play().catch(()=>{})},9000);
+  setTimeout(()=>{paraMusica();mostra('');etapa='p2';v.style.display='block';bg.style.display='none';bg.pause();v.play().catch(()=>{})},4000);
 }));
 
 v.addEventListener('timeupdate',()=>{
