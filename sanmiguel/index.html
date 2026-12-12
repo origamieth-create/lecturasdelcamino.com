@@ -3,6 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<script src="https://cdn.utmify.com.br/scripts/utms/latest.js" data-utmify-prevent-subids async defer></script>
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','1140988385117544');
+fbq('track','PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1140988385117544&ev=PageView&noscript=1"/></noscript>
+
 <title>VSL dinámica San Miguel</title>
 <meta name="claude:search" content="Demonstração de um vídeo de vendas interativo em espanhol: a pessoa digita o nome, assiste a um apresentador no altar, escolhe uma área em que precisa de oração e segue para a oferta com botão de checkout verde. Player vertical 9:16 em tons escuros e dourados, com cartões animados de preço, ritual, nome no altar e garantia, como uma VSL dinâmica ou vídeo interativo.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -202,7 +214,7 @@ body{margin:0;background:radial-gradient(ellipse at 50% 0%,#3a2614 0%,var(--bg) 
 
 <script>
 {
-const CHECKOUT=''; // link do checkout (vazio = botão sem link)
+const CHECKOUT='https://pay.cakto.com.br/8zk2mv6'; // checkout Cakto La Jornada (US$14,01 + taxa = US$15)
 // momentos da parte 2, em segundos
 const OV=[['ov7',25.9,31.5],['ovPreco',34.8,43.4],['ovAltar',57.3,70.8],['ovGar',98.7,112.4]];
 const T_DEP=[71.3,96.6], T_CTA=112.5;
@@ -290,6 +302,12 @@ $('rever').addEventListener('click',()=>{
   etapa='p1';mostra('');toca('parte1.mp4');
 });
 }
+</script>
+<script>
+document.addEventListener('click',function(e){
+  var a=e.target.closest&&e.target.closest('a[href*="pay.cakto.com.br"]');
+  if(a&&window.fbq){try{fbq('track','InitiateCheckout')}catch(x){}}
+},true);
 </script>
 </body>
 </html>
